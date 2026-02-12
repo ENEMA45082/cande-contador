@@ -27,26 +27,13 @@
 .content {
   text-align: center;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.45);
+  background: transparent;
   padding: 30px;
   border-radius: 25px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6),
-              inset 0 0 30px rgba(255, 105, 180, 0.1);
-  backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  max-width: 500px;
-  animation: fadeInSlide 0.8s ease-out;
-}
-
-@keyframes fadeInSlide {
-  0% {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 105, 180, 0.1);
+  backdrop-filter: contrast(0.6);
+  border: 2px solid hsla(0, 0%, 100%, 0.3);
+  max-width: 700px;
 }
 
 .title {
@@ -83,9 +70,7 @@
 }
 
 .timeBox:hover {
-  transform: scale(1.15) translateY(-5px);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 105, 180, 0.8);
+  transform: scale(1.1);
 }
 
 .number {
@@ -122,35 +107,16 @@
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 2px;
-  animation: heartbeat 2s ease-in-out infinite;
 }
 
 .loveButton:hover {
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 10px 30px rgba(255, 23, 68, 0.8), 0 0 40px rgba(255, 105, 180, 0.6);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 23, 68, 0.8);
   background: linear-gradient(45deg, #ff4569, #ff1744);
-  animation: none;
 }
 
 .loveButton:active {
   transform: translateY(-2px) scale(1.02);
-}
-
-.romanticText {
-  font-size: 1rem;
-  color: #ffb3c1;
-  margin-bottom: 25px;
-  font-style: italic;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
-}
-
-.waitingText {
-  font-size: 1.1rem;
-  color: #ffc0cb;
-  margin-bottom: 20px;
-  margin-top: 15px;
-  font-weight: 600;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .message {
@@ -163,37 +129,12 @@
                0 0 40px rgba(255, 23, 68, 0.6);
 }
 
-.subMessage {
-  font-size: 1.2rem;
-  margin-top: 10px;
-  color: #ffb3c1;
-  animation: pulse 0.5s ease-in-out 0.2s;
-}
-
 @keyframes pulse {
   0%, 100% {
     transform: scale(1);
   }
   50% {
     transform: scale(1.2);
-  }
-}
-
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  10% {
-    transform: scale(1.05);
-  }
-  20% {
-    transform: scale(1);
-  }
-  30% {
-    transform: scale(1.05);
-  }
-  40% {
-    transform: scale(1);
   }
 }
 
@@ -207,61 +148,58 @@
 
 .heart {
   position: absolute;
-  font-size: 2.5rem;
-  animation: float 12s infinite linear;
-  bottom: -50px;
-  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6));
+  font-size: 2rem;
+  animation: float 15s infinite ease-in-out;
+  opacity: 0.6;
 }
 
 .heart:nth-child(1) {
   left: 10%;
+  top: 20%;
   animation-delay: 0s;
-  font-size: 2rem;
-  animation-duration: 14s;
+  font-size: 3rem;
 }
 
 .heart:nth-child(2) {
-  left: 25%;
-  animation-delay: 3s;
-  font-size: 3rem;
-  animation-duration: 11s;
+  right: 15%;
+  top: 40%;
+  animation-delay: 2s;
+  font-size: 2.5rem;
 }
 
 .heart:nth-child(3) {
-  left: 45%;
-  animation-delay: 6s;
-  font-size: 2.5rem;
-  animation-duration: 13s;
+  left: 20%;
+  bottom: 30%;
+  animation-delay: 4s;
+  font-size: 2rem;
 }
 
 .heart:nth-child(4) {
-  right: 30%;
-  animation-delay: 2s;
+  right: 25%;
+  bottom: 20%;
+  animation-delay: 6s;
   font-size: 2.8rem;
-  animation-duration: 15s;
 }
 
 .heart:nth-child(5) {
-  right: 10%;
-  animation-delay: 5s;
-  font-size: 2.2rem;
-  animation-duration: 12s;
+  left: 50%;
+  top: 10%;
+  animation-delay: 8s;
+  font-size: 2.3rem;
 }
 
 @keyframes float {
-  0% {
-    transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.5);
-    opacity: 0;
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
   }
-  10% {
-    opacity: 0.8;
+  25% {
+    transform: translateY(-20px) rotate(5deg);
   }
-  90% {
-    opacity: 0.8;
+  50% {
+    transform: translateY(-40px) rotate(-5deg);
   }
-  100% {
-    transform: translateY(-100vh) translateX(50px) rotate(360deg) scale(1);
-    opacity: 0;
+  75% {
+    transform: translateY(-20px) rotate(5deg);
   }
 }
 
