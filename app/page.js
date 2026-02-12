@@ -32,6 +32,25 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  // Mantener el servidor activo haciendo ping cada 5 minutos
+  useEffect(() => {
+    const keepAlive = () => {
+      fetch(window.location.href, { method: 'HEAD' })
+        .catch(() => {}); // Ignorar errores
+    };
+
+    // Primera llamada después de 1 minuto
+    const initialTimeout = setTimeout(keepAlive, 60000);
+    
+    // Luego cada 5 minutos
+    const interval = setInterval(keepAlive, 300000);
+
+    return () => {
+      clearTimeout(initialTimeout);
+      clearInterval(interval);
+    };
+  }, []);
+
   const handleButtonClick = () => {
     setShowMessage(true);
     setTimeout(() => setShowMessage(false), 3000);
@@ -46,10 +65,6 @@ export default function Home() {
         
         <p className={styles.subtitle}>
           Hasta que mi amor regrese
-        </p>
-        
-        <p className={styles.romanticText}>
-          Cada segundo que pasa es un segundo más cerca de volver a verte...
         </p>
 
         <div className={styles.countdown}>
@@ -85,7 +100,6 @@ export default function Home() {
         {showMessage && (
           <div className={styles.message}>
             ✨ I LOVE YOU ✨
-            <div className={styles.subMessage}>Mi amor eterno 💕</div>
           </div>
         )}
       </div>
